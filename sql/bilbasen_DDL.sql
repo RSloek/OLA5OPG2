@@ -5,7 +5,7 @@ USE bilbasen;
 CREATE TABLE IF NOT EXISTS forhandler (
   forhandler_id   VARCHAR(36) PRIMARY KEY,
   lokation        VARCHAR(100)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+);
 
 -- Biler ============================================================
 CREATE TABLE IF NOT EXISTS bil (
@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS bil (
   sold                TINYINT(1) DEFAULT 0,
   sidst_set           DATETIME,             -- sidste kørsel, hvor bilen var på Bilbasen
   FOREIGN KEY (forhandler_id) REFERENCES forhandler(forhandler_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+);
 
 -- Priser ======================================================
 -- Ny række kun når bilen er ny, eller prisen har ændret sig
@@ -31,5 +31,5 @@ CREATE TABLE IF NOT EXISTS pris (
   pris            INT,
   scrapedate      DATETIME,
   FOREIGN KEY (bil_id) REFERENCES bil(bil_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+);
 
