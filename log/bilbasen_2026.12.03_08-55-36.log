@@ -1,0 +1,57 @@
+========================================================================= 
+Log Path: ./log/bilbasen_2026.12.03_08-55-36.log 
+Program Path: /home/ubuntu/git/OLA5OPG2/bilbasen_clean.R 
+Working Directory: /home/ubuntu/git/OLA5OPG2 
+User Name: ubuntu 
+R Version: 4.5.2 (2025-10-31) 
+Machine: ip-172-31-7-25 x86_64 
+Operating System: Linux 7.0.0-1018-aws #19-Ubuntu SMP PREEMPT Tue Nov 10 20:30:58 UTC 2026 
+Base Packages: stats graphics grDevices utils datasets methods base 
+Other Packages: logr_1.4.1 common_1.1.5 RMariaDB_1.3.5 DBI_1.3.0 stringr_1.6.0 rvest_1.0.5 chromote_0.5.1 
+Log Start Time: 2026-12-03 08:55:36.735924 
+========================================================================= 
+
+Script startet. 
+
+Henter side 1 https://www.bilbasen.dk/brugt/bil/vw?cartype=mikro&fuel=3&pricetype=Retail&sellertypes=dealer&page=1 
+
+Bilbasen viser: VW El - 48 brugte til salg på Bilbasen 
+
+30 annoncekort på side 1 
+
+Henter side 2 https://www.bilbasen.dk/brugt/bil/vw?cartype=mikro&fuel=3&pricetype=Retail&sellertypes=dealer&page=2 
+
+18 annoncekort på side 2 
+
+VW el - 48 biler hentet 
+
+VW el - 48 nye biler, 0 ændrede priser, 0 solgte, 15 nye forhandlere 
+
+VW el - gemt i databasen 
+
+Henter side 1 https://www.bilbasen.dk/brugt/bil/fiat?cartype=mikro&fuel=3&pricetype=Retail&sellertypes=dealer&yearfrom=2020&yearto=2022&page=1 
+
+Bilbasen viser: Fiat El - 60 brugte til salg på Bilbasen 
+
+30 annoncekort på side 1 
+
+Henter side 2 https://www.bilbasen.dk/brugt/bil/fiat?cartype=mikro&fuel=3&pricetype=Retail&sellertypes=dealer&yearfrom=2020&yearto=2022&page=2 
+
+30 annoncekort på side 2 
+
+Henter side 3 https://www.bilbasen.dk/brugt/bil/fiat?cartype=mikro&fuel=3&pricetype=Retail&sellertypes=dealer&yearfrom=2020&yearto=2022&page=3 
+
+0 annoncekort på side 3 
+
+Fiat el - 60 biler hentet 
+
+Fiat el - 60 nye biler, 0 ændrede priser, 0 solgte, 20 nye forhandlere 
+
+Fiat el - gemt i databasen 
+
+Script færdigt. 
+
+========================================================================= 
+Log End Time: 2026-12-03 08:56:02.364313 
+Log Elapsed Time: 0 00:00:25 
+========================================================================= 
