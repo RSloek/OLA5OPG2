@@ -12,11 +12,6 @@ library(logr)
 
 # 2. START LOG, BROWSER OG DATABASE ============================================
 
-# start log
-log_open(file_name = paste0("bilbasen_", format(Sys.time(), "%Y.%m.%d_%H-%M-%S"), ".log"),
-         show_notes = FALSE)
-log_print("Script startet.")
-
 nu <- format(Sys.time(), "%Y-%m-%d %H:%M:%S", tz = "Europe/Copenhagen")
 
 #start browser
@@ -29,6 +24,10 @@ con <- dbConnect(MariaDB(),
                  password = Sys.getenv("DB_KODE"),
                  dbname   = "bilbasen")
 
+# start log
+log_open(file_name = paste0("bilbasen_", format(Sys.time(), "%Y.%m.%d_%H-%M-%S"), ".log"),
+         show_notes = FALSE)
+log_print("Script startet.")
 
 # 3. SØGNINGER =================================================================
 
@@ -58,7 +57,7 @@ for (navn in names(soegninger)) {
     if (i == 1) log_print(paste("Bilbasen viser:", html_text(html_element(page, "title"))))
     log_print(paste(length(biler), "annoncekort på side", i))
 
-    for (j in seq_along(biler)) {
+    for (j in 1:length(biler)) {
       tryCatch({
 
         testbil <- biler[[j]]
@@ -123,22 +122,22 @@ for (navn in names(soegninger)) {
                           FROM pris p2
                           WHERE p2.bil_id = b.Bil_id)")
 
-  kørsel1 <- dbGetQuery(con, query)
-  kørsel2 <- Bilbasedf
+  mysqldata <- dbGetQuery(con, query)
+  nytScrape <- Bilbasedf
 
 
   # 3.3 FIND FORSKELLENE ========================================================
 
   # nye biler
   alleBiler <- dbGetQuery(con, "SELECT bil_id FROM bil")
-  nyeBiler <- kørsel2[!(kørsel2$Bil_id %in% alleBiler$bil_id), ]
+  nyeBiler <- nytScrape[!(nytScrape$Bil_id %in% alleBiler$bil_id), ]
 
   # ændrede priser
-  faelles  <- merge(kørsel1, kørsel2[, c("Bil_id", "Pris")], by = "Bil_id", suffixes = c("_gl", "_ny"))
+  faelles  <- merge(mysqldata, nytScrape[, c("Bil_id", "Pris")], by = "Bil_id", suffixes = c("_gl", "_ny"))
   aendrede <- faelles[which(faelles$Pris_gl != faelles$Pris_ny), ]
 
   # solgte biler
-  solgte <- kørsel1[!(kørsel1$Bil_id %in% kørsel2$Bil_id), ]
+  solgte <- mysqldata[!(mysqldata$Bil_id %in% nytScrape$Bil_id), ]
 
   # nye forhandlere
   glForh  <- dbGetQuery(con, "SELECT forhandler_id FROM forhandler")
@@ -188,7 +187,7 @@ for (navn in names(soegninger)) {
 
   # alle biler fundet i dag får dagens tidspunkt i sidst_set
   dbExecute(con, paste0("UPDATE bil SET sidst_set = '", nu, "' WHERE Bil_id IN ('",
-                        paste(kørsel2$Bil_id, collapse = "', '"), "');"))
+                        paste(nytScrape$Bil_id, collapse = "', '"), "');"))
 
   log_print(paste(navn, "- gemt i databasen"))
 }
