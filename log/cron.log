@@ -21,3 +21,49 @@ Fiat el - 0 nye biler, 0 ændrede priser, 0 solgte, 0 nye forhandlere
 Fiat el - gemt i databasen 
 [1] TRUE
 Script færdigt. 
+Loading required package: common
+[1] "./log/bilbasen_2026.12.03_12-00-06.log"
+Script startet. 
+Henter side 1 https://www.bilbasen.dk/brugt/bil/vw?cartype=mikro&fuel=3&pricetype=Retail&sellertypes=dealer&page=1 
+Bilbasen viser: VW El - 48 brugte til salg på Bilbasen 
+30 annoncekort på side 1 
+Henter side 2 https://www.bilbasen.dk/brugt/bil/vw?cartype=mikro&fuel=3&pricetype=Retail&sellertypes=dealer&page=2 
+18 annoncekort på side 2 
+VW el - 48 biler hentet 
+VW el - 0 nye biler, 0 ændrede priser, 0 solgte, 0 nye forhandlere 
+VW el - gemt i databasen 
+Henter side 1 https://www.bilbasen.dk/brugt/bil/fiat?cartype=mikro&fuel=3&pricetype=Retail&sellertypes=dealer&yearfrom=2020&yearto=2022&page=1 
+Bilbasen viser: Fiat El - 61 brugte til salg på Bilbasen 
+30 annoncekort på side 1 
+Henter side 2 https://www.bilbasen.dk/brugt/bil/fiat?cartype=mikro&fuel=3&pricetype=Retail&sellertypes=dealer&yearfrom=2020&yearto=2022&page=2 
+30 annoncekort på side 2 
+Henter side 3 https://www.bilbasen.dk/brugt/bil/fiat?cartype=mikro&fuel=3&pricetype=Retail&sellertypes=dealer&yearfrom=2020&yearto=2022&page=3 
+1 annoncekort på side 3 
+Fiat el - 61 biler hentet 
+Fiat el - 1 nye biler, 0 ændrede priser, 0 solgte, 1 nye forhandlere 
+Fiat el - gemt i databasen 
+[1] TRUE
+Script færdigt. 
+Loading required package: common
+[1] "./log/bilbasen_2026.12.04_09-00-06.log"
+Script startet. 
+Henter side 1 https://www.bilbasen.dk/brugt/bil/vw?cartype=mikro&fuel=3&pricetype=Retail&sellertypes=dealer&page=1 
+Bilbasen viser: VW El - 48 brugte til salg på Bilbasen 
+30 annoncekort på side 1 
+Henter side 2 https://www.bilbasen.dk/brugt/bil/vw?cartype=mikro&fuel=3&pricetype=Retail&sellertypes=dealer&page=2 
+18 annoncekort på side 2 
+VW el - 48 biler hentet 
+VW el - 2 nye biler, 3 ændrede priser, 2 solgte, 0 nye forhandlere 
+VW el - gemt i databasen 
+Henter side 1 https://www.bilbasen.dk/brugt/bil/fiat?cartype=mikro&fuel=3&pricetype=Retail&sellertypes=dealer&yearfrom=2020&yearto=2022&page=1 
+Bilbasen viser: Fiat El - 62 brugte til salg på Bilbasen 
+30 annoncekort på side 1 
+Henter side 2 https://www.bilbasen.dk/brugt/bil/fiat?cartype=mikro&fuel=3&pricetype=Retail&sellertypes=dealer&yearfrom=2020&yearto=2022&page=2 
+30 annoncekort på side 2 
+Henter side 3 https://www.bilbasen.dk/brugt/bil/fiat?cartype=mikro&fuel=3&pricetype=Retail&sellertypes=dealer&yearfrom=2020&yearto=2022&page=3 
+2 annoncekort på side 3 
+Fiat el - 62 biler hentet 
+Fiat el - 3 nye biler, 1 ændrede priser, 2 solgte, 1 nye forhandlere 
+Fiat el - gemt i databasen 
+[1] TRUE
+Script færdigt. 
