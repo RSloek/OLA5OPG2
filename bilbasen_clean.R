@@ -112,17 +112,20 @@ for (navn in names(soegninger)) {
 
   # 3.2 HENT FORRIGE KØRSEL FRA DATABASEN =======================================
 
+  # Seneste række i "pris" for hver bil i søgningen = bilens status nu
   query <- paste0("
-    SELECT b.Bil_id, p.pris AS Pris
+    SELECT b.Bil_id, p.pris AS Pris, p.sold
     FROM bil b
     JOIN pris p ON p.bil_id = b.Bil_id
-    WHERE b.sold = 0
-      AND b.soegning = '", navn, "'
-      AND p.scrapedate = (SELECT MAX(p2.scrapedate)
-                          FROM pris p2
-                          WHERE p2.bil_id = b.Bil_id)")
+    WHERE b.soegning = '", navn, "'
+      AND p.pris_id = (SELECT p2.pris_id
+                       FROM pris p2
+                       WHERE p2.bil_id = b.Bil_id
+                       ORDER BY p2.scrapedate DESC, p2.pris_id DESC
+                       LIMIT 1)")
 
   mysqldata <- dbGetQuery(con, query)
+  aktive    <- mysqldata[mysqldata$sold == 0, ]
   nytScrape <- Bilbasedf
 
 
@@ -133,11 +136,14 @@ for (navn in names(soegninger)) {
   nyeBiler <- nytScrape[!(nytScrape$Bil_id %in% alleBiler$bil_id), ]
 
   # ændrede priser
-  faelles  <- merge(mysqldata, nytScrape[, c("Bil_id", "Pris")], by = "Bil_id", suffixes = c("_gl", "_ny"))
+  faelles  <- merge(aktive, nytScrape[, c("Bil_id", "Pris")], by = "Bil_id", suffixes = c("_gl", "_ny"))
   aendrede <- faelles[which(faelles$Pris_gl != faelles$Pris_ny), ]
 
   # solgte biler
-  solgte <- mysqldata[!(mysqldata$Bil_id %in% nytScrape$Bil_id), ]
+  solgte <- aktive[!(aktive$Bil_id %in% nytScrape$Bil_id), ]
+
+  # solgte biler, der er sat til salg igen
+  igen <- nytScrape[nytScrape$Bil_id %in% mysqldata$Bil_id[mysqldata$sold == 1], ]
 
   # nye forhandlere
   glForh  <- dbGetQuery(con, "SELECT forhandler_id FROM forhandler")
@@ -146,7 +152,7 @@ for (navn in names(soegninger)) {
   nyeForh <- nyeForh[!duplicated(nyeForh$Forhandler_id), ]
 
   log_print(paste(navn, "-", nrow(nyeBiler), "nye biler,", nrow(aendrede), "ændrede priser,",
-                  nrow(solgte), "solgte,", nrow(nyeForh), "nye forhandlere"))
+                  nrow(solgte), "solgte,", nrow(igen), "til salg igen,", nrow(nyeForh), "nye forhandlere"))
 
 
   # 3.4 OPDATER DATABASEN =======================================================
@@ -165,29 +171,19 @@ for (navn in names(soegninger)) {
     drivmiddel         = nyeBiler$Drivmiddel,
     `rækkevidde`       = nyeBiler$Rækkevidde,
     link               = nyeBiler$Link,
-    sold               = rep(0, nrow(nyeBiler)),
-    sidst_set          = rep(nu, nrow(nyeBiler)),
     check.names        = FALSE)
 
   dbWriteTable(con, "bil", bilNy, append = TRUE)
 
-  # nye priser i "pris" (nye biler og ændrede priser)
+  # nye rækker i "pris": nye biler, ændrede priser, solgte og til salg igen
+  # (solgte biler får deres sidste pris og sold = 1)
   prisNy <- data.frame(
-    bil_id     = c(nyeBiler$Bil_id, aendrede$Bil_id),
-    pris       = c(nyeBiler$Pris,   aendrede$Pris_ny),
-    scrapedate = rep(nu, nrow(nyeBiler) + nrow(aendrede)))
+    bil_id     = c(nyeBiler$Bil_id, aendrede$Bil_id, solgte$Bil_id, igen$Bil_id),
+    pris       = c(nyeBiler$Pris,   aendrede$Pris_ny, solgte$Pris,  igen$Pris),
+    sold       = c(rep(0, nrow(nyeBiler) + nrow(aendrede)), rep(1, nrow(solgte)), rep(0, nrow(igen))))
+  prisNy$scrapedate <- rep(nu, nrow(prisNy))
 
   dbWriteTable(con, "pris", prisNy, append = TRUE)
-
-  # solgte biler markeres
-  if (nrow(solgte) > 0) {
-    dbExecute(con, paste0("UPDATE bil SET sold = 1 WHERE Bil_id IN ('",
-                          paste(solgte$Bil_id, collapse = "', '"), "');"))
-  }
-
-  # alle biler fundet i dag får dagens tidspunkt i sidst_set
-  dbExecute(con, paste0("UPDATE bil SET sidst_set = '", nu, "' WHERE Bil_id IN ('",
-                        paste(nytScrape$Bil_id, collapse = "', '"), "');"))
 
   log_print(paste(navn, "- gemt i databasen"))
 }
